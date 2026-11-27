@@ -1,46 +1,65 @@
 
-const nav = document.getElementById('nav');
+document.addEventListener("DOMContentLoaded", () => {
+  // Menú de navegación
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("nav");
 
-document.getElementById('menuBtn').addEventListener('click', () => {
-  nav.classList.toggle('open');
-});
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+  }
 
-nav.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => nav.classList.remove('open'));
-});
+  // Formulario de inscripción
+  const forms = document.querySelectorAll("form");
 
-const signupForm = document.getElementById('signupForm');
+  forms.forEach((form) => {
+    const nombre = form.querySelector('[name="nombre"]');
 
-signupForm.addEventListener('submit', e => {
-  e.preventDefault();
+    if (!nombre) return;
 
-  const datos = new FormData(signupForm);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
 
-  const asunto = encodeURIComponent('Nueva solicitud de inscripción');
-  const cuerpo = encodeURIComponent(
-    `Nombre: ${datos.get('nombre')}\n` +
-    `Teléfono: ${datos.get('telefono')}\n` +
-    `Correo: ${datos.get('email') || 'No indicado'}\n` +
-    `Actividad: ${datos.get('actividad')}\n` +
-    `Comentarios: ${datos.get('comentarios') || 'Sin comentarios'}`
-  );
+      const datos = new FormData(form);
+      const asunto = "Nueva solicitud de inscripción - La Unión Las Huesas";
 
-  document.getElementById('formMsg').textContent =
-    'Se va a abrir tu correo para enviar la solicitud. Recuerda pulsar Enviar.';
+      const mensaje = [
+        "Nueva solicitud de inscripción:",
+        "",
+        "Nombre: " + (datos.get("nombre") || ""),
+        "Teléfono: " + (datos.get("telefono") || ""),
+        "Correo: " + (datos.get("email") || ""),
+        "Actividad: " + (datos.get("actividad") || ""),
+        "Comentarios: " + (datos.get("comentarios") || "")
+      ].join("\n");
 
-  window.location.href =
-    `mailto:launionlashuesas@gmail.com?subject=${asunto}&body=${cuerpo}`;
-});
+      const correo = "launionlashuesas@gmail.com";
+      const enlace = "mailto:" + correo +
+        "?subject=" + encodeURIComponent(asunto) +
+        "&body=" + encodeURIComponent(mensaje);
 
-document.getElementById('loginBtn').addEventListener('click', () => {
-  document.getElementById('loginMsg').textContent =
-    'El acceso privado está pendiente de configurar.';
-});
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+      alert("Se va a abrir tu correo para enviar la solicitud. Recuerda pulsar Enviar.");
+      window.location.href = enlace;
+    });
   });
-}s
 
+  // Acceso de socios: todavía pendiente de configurar
+  const loginForms = document.querySelectorAll("form");
 
+  loginForms.forEach((form) => {
+    if (form.querySelector('[name="nombre"]')) return;
+
+    if (form.querySelector('[type="password"]')) {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        alert("El acceso privado de socios todavía está pendiente de configurar.");
+      });
+    }
+  });
+
+  // Registro del servicio de la web
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+});
