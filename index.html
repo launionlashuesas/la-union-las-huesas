@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<title>La Unión de Las Huesas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Inicio">
+    <div class="mark">LU</div><div><strong>LA UNIÓN</strong><small>ASOCIACIÓN DE VECINOS · LAS HUESAS</small></div>
+  </a>
+  <button class="menu" id="menuBtn" aria-label="Abrir menú">☰</button>
+  <nav id="nav">
+    <a href="#inicio">Inicio</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a>
+    <a href="#galeria">Galería</a><a href="#inscripcion">Inscripciones</a><a href="#contacto">Contacto</a><a class="member-link" href="#socios">Área de socios</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-copy"><p class="eyebrow">ASOCIACIÓN DE VECINOS</p><h1>Un barrio unido,<br><span>un futuro mejor.</span></h1>
+  <p>Un espacio para estar al día, compartir actividades y participar en la vida de Las Huesas.</p>
+  <div class="actions"><a class="btn gold" href="#agenda">Ver actividades</a><a class="btn outline" href="#contacto">Contactar</a></div></div>
+  <div class="hero-seal"><div class="seal-ring"><span>LA UNIÓN</span><b>✦</b><small>LAS HUESAS · TELDE</small></div></div>
+</section>
+<section class="notice"><span class="notice-dot"></span><div><b>Información para los vecinos</b><p>Consulta aquí las noticias, avisos y próximas actividades de la asociación.</p></div></section>
+<section class="section" id="noticias"><div class="section-head"><div><p class="eyebrow">ACTUALIDAD</p><h2>Noticias y comunicados</h2></div><span class="tag">Comunidad</span></div>
+<div class="cards">
+<article class="card"><div class="card-art art1">✦</div><div class="card-body"><span class="date">COMUNICADOS</span><h3>Información de la asociación</h3><p>En este espacio publicaremos avisos, novedades y comunicados de interés para el barrio.</p></div></article>
+<article class="card"><div class="card-art art2">⌂</div><div class="card-body"><span class="date">LAS HUESAS</span><h3>Participa en la vida del barrio</h3><p>Comparte propuestas e infórmate de las iniciativas vecinales.</p></div></article>
+<article class="card"><div class="card-art art3">♡</div><div class="card-body"><span class="date">ASOCIACIÓN</span><h3>Un espacio para todos</h3><p>Vecinos y vecinas pueden consultar la información pública y participar en las actividades.</p></div></article>
+</div></section>
+<section class="section tint" id="agenda"><div class="section-head"><div><p class="eyebrow">NO TE LO PIERDAS</p><h2>Agenda de actividades</h2></div></div>
+<div class="event"><div class="event-date"><b>—</b><small>PRÓXIMO EVENTO</small></div><div class="event-info"><h3>Próximas actividades</h3><p>La asociación anunciará aquí fechas, horarios y lugares de encuentro.</p></div><a href="#inscripcion" class="text-link">Apuntarme →</a></div>
+</section>
+<section class="section" id="galeria"><div class="section-head"><div><p class="eyebrow">NUESTROS MOMENTOS</p><h2>Galería de fotografías</h2></div></div>
+<div class="gallery"><div class="gallery-tile">Añadiremos aquí<br>fotos del barrio</div><div class="gallery-tile">Actividades<br>y encuentros</div><div class="gallery-tile">Fiestas y<br>celebraciones</div></div>
+<p class="hint">Las fotografías se podrán incorporar desde el panel de administración cuando se conecte la aplicación.</p></section>
+<section class="section tint" id="inscripcion"><div class="section-head"><div><p class="eyebrow">PARTICIPA</p><h2>Inscripción a actividades</h2><p class="sub">La inscripción estará abierta a socios y no socios.</p></div></div>
+<form class="form" id="signupForm"><label>Nombre y apellidos<input required name="nombre" placeholder="Tu nombre"></label><label>Teléfono<input required name="telefono" type="tel" placeholder="Tu teléfono"></label><label>Correo electrónico<input name="email" type="email" placeholder="tu@email.com"></label><label>Actividad<select name="actividad"><option>Consultar próximas actividades</option><option>Otra actividad (indicar en comentarios)</option></select></label><label class="full">Comentarios<textarea name="comentarios" rows="3" placeholder="Indica aquí cualquier información adicional"></textarea></label><button class="btn gold" type="submit">Enviar inscripción de prueba</button><p class="hint full" id="formMsg">Aviso: este formulario es una demostración. Todavía no envía datos a la asociación.</p></form>
+</section>
+<section class="section" id="socios"><div class="member-panel"><div><p class="eyebrow">ESPACIO PRIVADO</p><h2>Área de socios</h2><p>Un espacio reservado para información interna de las personas asociadas.</p></div><div class="login"><label>Correo o usuario<input type="text" placeholder="Usuario"></label><label>Contraseña<input type="password" placeholder="Contraseña"></label><button class="btn gold" id="loginBtn">Acceder</button><p class="hint" id="loginMsg">Acceso de demostración. No introduzcas contraseñas reales.</p></div></div></section>
+<section class="section contact tint" id="contacto"><div><p class="eyebrow">ESTAMOS PARA ESCUCHARTE</p><h2>Contacta con la asociación</h2><p>Asociación de Vecinos La Unión de Las Huesas<br>Las Huesas · Telde · Gran Canaria</p></div><div class="contact-details"><a href="tel:672787855">☎ 672 78 78 55</a><a href="mailto:launionlashuesas@gmail.com">✉ launionlashuesas@gmail.com</a></div></section>
+</main>
+<footer><div class="mark smallmark">LU</div><p>© Asociación de Vecinos La Unión de Las Huesas</p><small>Web comunitaria · Las Huesas, Telde</small></footer>
+<script src="app.js"></script>
+</body></html>

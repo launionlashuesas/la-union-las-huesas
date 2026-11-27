@@ -1,0 +1,19 @@
+# La Unión de Las Huesas — prototipo web
+
+Este paquete es una maqueta visual adaptable a móvil y ordenador, con navegación por secciones y diseño azul marino/dorado.
+
+## Cómo probarlo
+Abre `index.html` en un navegador. Para probar la instalación tipo PWA, súbelo a un alojamiento HTTPS.
+
+## Importante
+Esta versión NO está publicada ni conectada a un servidor. El formulario no envía ni guarda datos; el área de socios no autentica usuarios. No introduzcas contraseñas reales ni datos personales en esta demo.
+
+Antes de usarla con vecinos hay que:
+1. Configurar una base de datos y almacenamiento de imágenes.
+2. Crear inicio de sesión seguro para administración y socios.
+3. Conectar el formulario de inscripciones y establecer quién recibe los datos.
+4. Configurar permisos, privacidad, copias de seguridad y protección de datos.
+5. Publicar el sitio en un alojamiento HTTPS y probarlo.
+
+Cuenta administradora prevista: launionlashuesas@gmail.com (no se incluye ninguna contraseña).
+Contacto mostrado: 672 78 78 55 · launionlashuesas@gmail.com.
