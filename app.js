@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // Menú de navegación
-  const menuButton = document.querySelector(".menu-toggle");
+  const menuButton = document.querySelector("#menuBtn");
   const nav = document.querySelector("nav");
 
   if (menuButton && nav) {
