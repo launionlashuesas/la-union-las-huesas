@@ -13,14 +13,14 @@ create or replace function public.is_site_admin()
 returns boolean
 language sql
 stable
-security definer
-set search_path = public
-as $$
+security invoker
+set search_path = ''
+as $
   select exists (
     select 1 from public.admin_users
     where user_id = (select auth.uid())
   );
-$$;
+$;
 
 revoke all on function public.is_site_admin() from public;
 grant execute on function public.is_site_admin() to anon, authenticated;
@@ -78,7 +78,7 @@ alter table public.signups enable row level security;
 
 drop policy if exists "Admin can read own admin record" on public.admin_users;
 create policy "Admin can read own admin record"
-on public.admin_users for select to authenticated
+on public.admin_users for select to anon, authenticated
 using (user_id = (select auth.uid()));
 
 drop policy if exists "Public can read published news" on public.news;
@@ -165,4 +165,4 @@ grant select on public.news, public.activities, public.gallery_photos to anon, a
 grant insert, update, delete on public.news, public.activities, public.gallery_photos to authenticated;
 grant insert on public.signups to anon, authenticated;
 grant select on public.signups to authenticated;
-grant select on public.admin_users to authenticated;
+grant select on public.admin_users to anon, authenticated;
