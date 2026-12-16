@@ -1,11 +1,15 @@
 
-const CACHE = 'la-union-v2';
+const CACHE = 'la-union-v3';
 
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './admin.html',
+  './admin.js',
+  './supabase-config.js',
+  './site-data.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png'
