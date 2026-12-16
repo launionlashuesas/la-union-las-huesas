@@ -159,3 +159,10 @@ create index if not exists news_public_order_idx on public.news (published, sort
 create index if not exists activities_public_order_idx on public.activities (published, activity_date, sort_order);
 create index if not exists gallery_public_order_idx on public.gallery_photos (published, sort_order, created_at desc);
 create index if not exists signups_created_at_idx on public.signups (created_at desc);
+
+-- Permisos de API; las políticas RLS anteriores siguen controlando cada fila.
+grant select on public.news, public.activities, public.gallery_photos to anon, authenticated;
+grant insert, update, delete on public.news, public.activities, public.gallery_photos to authenticated;
+grant insert on public.signups to anon, authenticated;
+grant select on public.signups to authenticated;
+grant select on public.admin_users to authenticated;
