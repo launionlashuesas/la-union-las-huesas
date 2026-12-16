@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<title>Administración · La Unión de Las Huesas</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-wrap{max-width:980px;margin:35px auto;padding:0 20px}.admin-card{background:#fff;border:1px solid #e4e8ef;padding:24px;margin:18px 0;border-radius:6px}.admin-card h2{margin-top:0;font:28px Georgia;color:#14233d}.admin-form{display:grid;gap:12px}.admin-form label{display:grid;gap:5px;font-size:13px;font-weight:700}.admin-form input,.admin-form textarea,.admin-form select{padding:11px;border:1px solid #ccd3df;border-radius:4px;font:14px Arial}.admin-form textarea{min-height:100px}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}.admin-item{padding:12px 0;border-top:1px solid #e7eaf0;display:flex;justify-content:space-between;gap:12px;align-items:center}.admin-item p{margin:3px 0;color:#697487;font-size:12px}.danger{background:#f4e8e8;color:#8c2929;border:0;padding:8px 12px;border-radius:4px;cursor:pointer}.muted{color:#697487;font-size:13px}.hidden{display:none!important}#status{padding:12px;background:#f4f6f9;border-radius:4px;font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button{border:1px solid #c9d1df;background:white;padding:10px 14px;border-radius:4px;cursor:pointer}.tabs button.active{background:#172744;color:white}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html"><img class="mark" src="logo-asociacion.png" alt="Logo La Unión"></a>
+<nav style="display:flex"><a href="index.html">Volver a la página</a></nav>
+</header>
+<main class="admin-wrap">
+<p class="eyebrow">ZONA PRIVADA</p><h1 style="font:38px Georgia;color:#14233d">Administración de la asociación</h1>
+<p class="muted">Desde aquí podrás publicar noticias, actualizar actividades y añadir fotografías.</p>
+<div id="status">Comprobando la conexión…</div>
+<section id="loginBox" class="admin-card">
+<h2>Entrar como administrador</h2>
+<form id="loginForm" class="admin-form">
+<label>Correo electrónico<input id="email" type="email" required autocomplete="username"></label>
+<label>Contraseña<input id="password" type="password" required autocomplete="current-password"></label>
+<button class="btn gold" type="submit">Entrar</button>
+</form>
+<p class="muted">El acceso se habilita previamente desde la configuración privada de la asociación.</p>
+</section>
+<section id="panel" class="hidden">
+<div class="admin-actions"><button id="logout" class="btn outline" type="button">Cerrar sesión</button></div>
+<div class="tabs">
+<button type="button" class="active" data-tab="news">Noticias</button>
+<button type="button" data-tab="activities">Actividades</button>
+<button type="button" data-tab="photos">Fotografías</button>
+<button type="button" data-tab="signups">Inscripciones</button>
+</div>
+<section id="tab-news" class="admin-card">
+<h2>Noticias y comunicados</h2>
+<form id="newsForm" class="admin-form">
+<input id="newsId" type="hidden">
+<label>Título<input id="newsTitle" required maxlength="180"></label>
+<label>Tipo<select id="newsCategory"><option>Noticias</option><option>Comunicados</option><option>Avisos</option></select></label>
+<label>Texto<textarea id="newsBody" required></textarea></label>
+<label><span><input id="newsPublished" type="checkbox" checked> Publicar en la web</span></label>
+<div class="admin-actions"><button class="btn gold" type="submit">Guardar noticia</button><button class="btn outline" id="newsClear" type="button">Limpiar</button></div>
+</form><div id="newsList"></div>
+</section>
+<section id="tab-activities" class="admin-card hidden">
+<h2>Agenda de actividades</h2>
+<form id="activityForm" class="admin-form">
+<input id="activityId" type="hidden">
+<label>Nombre de la actividad<input id="activityTitle" required maxlength="180"></label>
+<label>Detalles y horario<textarea id="activityDetails"></textarea></label>
+<label>Fecha<input id="activityDate" type="date"></label>
+<label>Hora de inicio<input id="activityStart" type="time"></label>
+<label>Hora de fin<input id="activityEnd" type="time"></label>
+<label><span><input id="activityPublished" type="checkbox" checked> Publicar en la web</span></label>
+<div class="admin-actions"><button class="btn gold" type="submit">Guardar actividad</button><button class="btn outline" id="activityClear" type="button">Limpiar</button></div>
+</form><div id="activityList"></div>
+</section>
+<section id="tab-photos" class="admin-card hidden">
+<h2>Galería de fotografías</h2>
+<form id="photoForm" class="admin-form">
+<label>Nombre o descripción<input id="photoTitle" maxlength="180"></label>
+<label>Elegir fotografía<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<label><span><input id="photoPublished" type="checkbox" checked> Mostrar en la galería</span></label>
+<button class="btn gold" type="submit">Subir fotografía</button>
+</form><div id="photoList"></div>
+</section>
+<section id="tab-signups" class="admin-card hidden">
+<h2>Solicitudes de inscripción</h2>
+<p class="muted">Solo los administradores autorizados pueden consultar estos datos personales.</p>
+<div id="signupList"></div>
+</section>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body></html>
