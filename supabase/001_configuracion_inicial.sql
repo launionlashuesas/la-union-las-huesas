@@ -170,5 +170,5 @@ create index if not exists signups_created_at_idx on public.signups (created_at 
 grant select on public.news, public.activities, public.gallery_photos to anon, authenticated;
 grant insert, update, delete on public.news, public.activities, public.gallery_photos to authenticated;
 grant insert on public.signups to anon, authenticated;
-grant select on public.signups to authenticated;
+grant select, delete on public.signups to authenticated;
 grant select on public.admin_users to anon, authenticated;
