@@ -1,0 +1,28 @@
+name: Validar aplicación
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - preparar-panel-administracion
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Comprobar sintaxis de JavaScript
+        run: |
+          node --check app.js
+          node --check admin.js
+          node --check site-data.js
+          node --check supabase-config.js
+      - name: Comprobar que existen las páginas principales
+        run: |
+          test -s index.html
+          test -s admin.html
+          test -s privacidad.html
+          test -s styles.css
