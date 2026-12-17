@@ -128,6 +128,12 @@ create policy "Admins can read signups"
 on public.signups for select to authenticated
 using ((select public.is_site_admin()));
 
+-- Solo los administradores autorizados pueden borrar solicitudes.
+drop policy if exists "Admins can delete signups" on public.signups;
+create policy "Admins can delete signups"
+on public.signups for delete to authenticated
+using ((select public.is_site_admin()));
+
 -- Almacenamiento de fotografías: lectura pública, cambios solo administradores.
 insert into storage.buckets (id, name, public)
 values ('gallery', 'gallery', true)
