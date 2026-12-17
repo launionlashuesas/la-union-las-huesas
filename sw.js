@@ -1,5 +1,5 @@
 
-const CACHE = 'la-union-v3';
+const CACHE = 'la-union-v4';
 
 const ASSETS = [
   './',
