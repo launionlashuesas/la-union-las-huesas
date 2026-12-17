@@ -17,7 +17,7 @@ La web conserva el diseño y los contenidos de la asociación y está preparada 
 2. Probar guardar, editar y borrar una noticia y una actividad.
 3. Probar subir y borrar una fotografía.
 4. Probar una inscripción de prueba y confirmar que solo aparece en el panel privado.
-5. Revisar la política de privacidad y definir el plazo interno de conservación de solicitudes.
+5. Revisar y aprobar la política de privacidad. El plazo propuesto para las solicitudes es de un máximo de un año desde su recepción, salvo reclamación u obligación legal.
 6. Confirmar que GitHub Pages publica correctamente los archivos de la rama principal.
 
 ## Seguridad
