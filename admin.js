@@ -58,7 +58,16 @@
   async function loadSignups(){
     const {data,error}=await db.from('signups').select('*').order('created_at',{ascending:false});
     if(error){el('signupList').textContent='No se pudieron cargar las solicitudes.';return;}
-    el('signupList').innerHTML=(data||[]).map(x=>'<div class="admin-item"><div><b>'+safe(x.full_name)+'</b><p>'+safe(x.phone)+' · '+safe(x.email||'Sin correo')+'<br>'+safe((x.activities||[]).join(', '))+'<br>'+safe(x.comments)+'</p></div></div>').join('')||'<p class="muted">No hay solicitudes todavía.</p>';
+    el('signupList').innerHTML=(data||[]).map(x=>'<div class="admin-item"><div><b>'+safe(x.full_name)+'</b><p>'+safe(x.phone)+' · '+safe(x.email||'Sin correo')+'<br>'+safe((x.activities||[]).join(', '))+'<br>'+safe(x.comments)+'</p></div><button type="button" class="danger" data-delete-signup="'+x.id+'">Borrar solicitud</button></div>').join('')||'<p class="muted">No hay solicitudes todavía.</p>';
+    el('signupList').querySelectorAll('[data-delete-signup]').forEach(b=>b.onclick=async()=>{
+      const signup=data.find(item=>item.id===b.dataset.deleteSignup);
+      if(!signup || !confirm('¿Borrar definitivamente la solicitud de '+signup.full_name+'? Esta acción no se puede deshacer.'))return;
+      b.disabled=true;
+      const {data:deleted,error:deleteError}=await db.from('signups').delete().eq('id',b.dataset.deleteSignup).select('id');
+      if(deleteError || !deleted || !deleted.length){b.disabled=false;say('No se pudo borrar la solicitud. Comprueba la conexión e inténtalo de nuevo.');return;}
+      say('Solicitud eliminada correctamente.');
+      await loadSignups();
+    });
   }
   checkAdmin();
 })();
